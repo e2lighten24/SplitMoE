@@ -3,9 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NeurIPS Paper Project Page</title>
+    <title>Breaking the Uniformity Trap: Scaling Video Diffusion Model via Split-Role MoE</title>
     <style>
-        /* 全局样式 */
         body {
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.6;
@@ -16,7 +15,6 @@
             background-color: #fafafa;
         }
 
-        /* 头部信息区 */
         header {
             text-align: center;
             padding: 60px 20px 40px;
@@ -40,7 +38,6 @@
             letter-spacing: 0.02em;
         }
 
-        /* 摘要区 */
         .abstract {
             background-color: #fff;
             padding: 30px 40px;
@@ -54,7 +51,6 @@
             color: #222;
         }
 
-        /* 视频 Gallery 核心样式 */
         .gallery-container {
             margin-bottom: 60px;
         }
@@ -72,7 +68,6 @@
             font-size: 0.98rem;
         }
         
-        /* 使用 CSS Grid 实现响应式平铺 */
         .video-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -93,7 +88,6 @@
             }
         }
 
-        /* 单个视频卡片 */
         .video-card {
             background: #fff;
             border-radius: 12px;
@@ -105,12 +99,11 @@
             transform: translateY(-5px);
         }
         
-        /* 视频标签设置 */
         video {
             width: 100%;
             height: auto;
             display: block;
-            background-color: #000; /* 视频未加载时的背景色 */
+            background-color: #000;
         }
         
         .caption {
@@ -156,20 +149,15 @@
 </head>
 <body>
 
-    <!-- 论文头部信息 -->
     <header>
         <h1>Breaking the Uniformity Trap: Scaling Video Diffusion Model via Split-Role MoE</h1>
     </header>
 
-    <!-- 摘要部分 -->
     <section class="abstract">
         <h2>Abstract</h2>
-        <p> Mixture-of-Experts (MoE), popularized by large language models, is a promising paradigm for scaling visual generative models. However, conventional token-wise MoE routes tokens independently within a homogeneous expert pool and regularizes expert usage toward uniformity, making it poorly matched to video data that is spatiotemporally redundant and semantically long-tailed. We show that existing visual MoEs fall into a uniformity trap: semantically under-organized routing, compounded by uniform expert-usage regularization, scatters coherent patches across disparate experts, causing routing fragmentation, temporal flickering, and structural distortion. To address this, we propose SplitMoE, a split-role sparse architecture that breaks the shackles of uniformity. To accommodate the inherent semantic imbalance, we explicitly bifurcate the expert pool into semantic experts and generic experts. Leveraging prototype-guided routing and push-pull regularization, SplitMoE enables tokens to cluster naturally by semantic attributes rather than arbitrary balancing constraints. Extensive results show that under an equivalent activated-parameter budget, SplitMoE outperforms traditional load-balanced MoEs in convergence speed, routing coherence, and open benchmarks. By revealing an emergent coarse-to-fine denoising logic, SplitMoE provides the community with a modality-aware scaling path, serving as a critical reference for building large-scale video world models.
-        </section>
+        <p>Mixture-of-Experts (MoE), popularized by large language models, is a promising paradigm for scaling visual generative models. However, conventional token-wise MoE routes tokens independently within a homogeneous expert pool and regularizes expert usage toward uniformity, making it poorly matched to video data that is spatiotemporally redundant and semantically long-tailed. We show that existing visual MoEs fall into a uniformity trap: semantically under-organized routing, compounded by uniform expert-usage regularization, scatters coherent patches across disparate experts, causing routing fragmentation, temporal flickering, and structural distortion. To address this, we propose SplitMoE, a split-role sparse architecture that breaks the shackles of uniformity. To accommodate the inherent semantic imbalance, we explicitly bifurcate the expert pool into semantic experts and generic experts. Leveraging prototype-guided routing and push-pull regularization, SplitMoE enables tokens to cluster naturally by semantic attributes rather than arbitrary balancing constraints. Extensive results show that under an equivalent activated-parameter budget, SplitMoE outperforms traditional load-balanced MoEs in convergence speed, routing coherence, and open benchmarks. By revealing an emergent coarse-to-fine denoising logic, SplitMoE provides the community with a modality-aware scaling path, serving as a critical reference for building large-scale video world models.</p>
+    </section>
 
-
-
-    <!-- 视频展示区 -->
     <section class="gallery-container">
         <h2 class="gallery-title">Comparison with WAN-MoE (Standard MoE)</h2>
 
@@ -184,14 +172,14 @@
     </section>
 
     <section class="gallery-container">
-        <h2 class="gallery-title">Comparison with SOTA Video Genertion Baselines</h2>
+        <h2 class="gallery-title">Comparison with SOTA Video Generation Baselines</h2>
 
         <div class="gallery2-header-grid">
             <div class="column-header">Ours</div>
             <div class="column-header">Longcat</div>
             <div class="column-header">LTX-2</div>
             <div class="column-header">Mochi</div>
-            <div class="column-header">OmniWeaving </div>
+            <div class="column-header">OmniWeaving</div>
             <div class="column-header">WAN</div>
             <div class="column-header">WAN-MoE</div>
         </div>
