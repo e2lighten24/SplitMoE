@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeurIPS Paper Project Page</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fafafa;
+        }
+
+        /* 头部信息区 */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+        }
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: #111;
+        }
+        .column-header-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+            margin-bottom: 14px;
+        }
+        .column-header {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #222;
+            letter-spacing: 0.02em;
+        }
+
+        /* 摘要区 */
+        .abstract {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+        }
+        .abstract h2 {
+            text-align: center;
+            margin-top: 0;
+            color: #222;
+        }
+
+        /* 视频 Gallery 核心样式 */
+        .gallery-container {
+            margin-bottom: 60px;
+        }
+        .gallery-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #222;
+        }
+        .gallery-description {
+            max-width: 900px;
+            margin: 0 auto 24px;
+            text-align: center;
+            color: #555;
+            font-size: 0.98rem;
+        }
+        
+        /* 使用 CSS Grid 实现响应式平铺 */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        @media (max-width: 1100px) {
+            .column-header-grid,
+            .video-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .column-header-grid,
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 单个视频卡片 */
+        .video-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        .video-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* 视频标签设置 */
+        video {
+            width: 100%;
+            height: auto;
+            display: block;
+            background-color: #000; /* 视频未加载时的背景色 */
+        }
+        
+        .caption {
+            padding: 15px;
+            font-size: 0.95rem;
+            color: #444;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+        .prompt-text {
+            font-style: italic;
+            color: #666;
+            margin-top: 5px;
+            display: block;
+            font-size: 0.85rem;
+        }
+
+        .gallery2-header-grid,
+        .gallery2-video-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .gallery2-header-grid {
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 1400px) {
+            .gallery2-header-grid,
+            .gallery2-video-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 900px) {
+            .gallery2-header-grid,
+            .gallery2-video-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- 论文头部信息 -->
+    <header>
+        <h1>Breaking the Uniformity Trap: Scaling Video Diffusion Model via Split-Role MoE</h1>
+    </header>
+
+    <!-- 摘要部分 -->
+    <section class="abstract">
+        <h2>Abstract</h2>
+        <p> Mixture-of-Experts (MoE), popularized by large language models, is a promising paradigm for scaling visual generative models. However, conventional token-wise MoE routes tokens independently within a homogeneous expert pool and regularizes expert usage toward uniformity, making it poorly matched to video data that is spatiotemporally redundant and semantically long-tailed. We show that existing visual MoEs fall into a uniformity trap: semantically under-organized routing, compounded by uniform expert-usage regularization, scatters coherent patches across disparate experts, causing routing fragmentation, temporal flickering, and structural distortion. To address this, we propose SplitMoE, a split-role sparse architecture that breaks the shackles of uniformity. To accommodate the inherent semantic imbalance, we explicitly bifurcate the expert pool into semantic experts and generic experts. Leveraging prototype-guided routing and push-pull regularization, SplitMoE enables tokens to cluster naturally by semantic attributes rather than arbitrary balancing constraints. Extensive results show that under an equivalent activated-parameter budget, SplitMoE outperforms traditional load-balanced MoEs in convergence speed, routing coherence, and open benchmarks. By revealing an emergent coarse-to-fine denoising logic, SplitMoE provides the community with a modality-aware scaling path, serving as a critical reference for building large-scale video world models.
+        </section>
+
+
+
+    <!-- 视频展示区 -->
+    <section class="gallery-container">
+        <h2 class="gallery-title">Comparison with WAN-MoE (Standard MoE)</h2>
+
+        <div class="column-header-grid">
+            <div class="column-header">Ours</div>
+            <div class="column-header">WAN-MoE</div>
+            <div class="column-header">Ours</div>
+            <div class="column-header">WAN-MoE</div>
+        </div>
+
+        <div class="video-grid" id="gallery1-grid"></div>
+    </section>
+
+    <section class="gallery-container">
+        <h2 class="gallery-title">Comparison with SOTA Video Genertion Baselines</h2>
+
+        <div class="gallery2-header-grid">
+            <div class="column-header">Ours</div>
+            <div class="column-header">Longcat</div>
+            <div class="column-header">LTX-2</div>
+            <div class="column-header">Mochi</div>
+            <div class="column-header">OmniWeaving </div>
+            <div class="column-header">WAN</div>
+            <div class="column-header">WAN-MoE</div>
+        </div>
+
+        <div class="gallery2-video-grid" id="gallery2-grid"></div>
+    </section>
+
+    <section class="gallery-container">
+        <h2 class="gallery-title">More T2V Results</h2>
+
+        <div class="video-grid" id="gallery3-grid"></div>
+    </section>
+
+    <script>
+        const gallery1Items = [
+            "A ball rolls off the table.",
+            "A cat is sitting on a chair, then it suddenly starts playing with a feather toy.",
+            "A cheetah doing yoga poses, stretching out its limbs with remarkable flexibility and focus.",
+            "A dog is barking at a bird, then it suddenly stops and starts sitting quietly.",
+            "A heavy iron rod is struck with force against a wooden board.",
+            "A horse is grazing near a fence, then it suddenly starts running across the field.",
+            "A man and a woman is doing yoga.",
+            "A man is running.",
+            "A person is closing the window.",
+            "A person is eating cereal with milk.",
+            "A room changes from dark to bright as sunlight enters.",
+            "A woman is doing yoga."
+        ];
+
+        const gallery1Grid = document.getElementById("gallery1-grid");
+        const gallery1Card = (prompt, variant) => `
+            <div class="video-card">
+                <video controls autoplay loop muted playsinline>
+                    <source src="${encodeURI(`first_comparison/${prompt}-${variant}.mp4`)}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="caption"><span class="prompt-text">${prompt}</span></div>
+            </div>`;
+
+        gallery1Grid.innerHTML = gallery1Items
+            .flatMap((prompt) => [gallery1Card(prompt, "ours"), gallery1Card(prompt, "standard")])
+            .join("");
+
+        const gallery2Items = [
+            "A horse is grazing in the field, then it suddenly starts running across the meadow.",
+            "A person is cutting a watermelon.",
+            "A person is pouring olive oil into a frying pan.",
+            "A timelapse captures the gradual transformation of a piece of ice as the temperature rises to 10°C.",
+            "A woman is dancing."
+        ];
+        const gallery2Variants = [
+            ["ours", "ours", false],
+            ["longcat", "longcat", true],
+            ["ltx2", "ltx2", false],
+            ["mochi", "mochi", false],
+            ["omniweaving", "omni", false],
+            ["wan", "wan", false],
+            ["WAN-MoE", "standard", false]
+        ];
+        const gallery2Grid = document.getElementById("gallery2-grid");
+        const gallery2Card = (prompt, folder, suffix, trimDot) => {
+            const base = trimDot ? prompt.replace(/\.$/, "") : prompt;
+            return `<div class="video-card"><video controls autoplay loop muted playsinline><source src="${encodeURI(`second_comparison/${folder}/${base}-${suffix}.mp4`)}" type="video/mp4">Your browser does not support the video tag.</video><div class="caption"><span class="prompt-text">${prompt}</span></div></div>`;
+        };
+        gallery2Grid.innerHTML = gallery2Items
+            .flatMap((prompt) => gallery2Variants.map(([folder, suffix, trimDot]) => gallery2Card(prompt, folder, suffix, trimDot)))
+            .join("");
+
+        const gallery3Items = [
+            ["prompt_list_fiction1_High fantasy. Close-up, static camera. An old man with a long braided white beard, wearing a heavy hooded dark purple velvet cloak. Deep wrinkles surround his eyes. He extends his -0.mp4", "High fantasy. Close-up, static camera. An old man with a long braided white beard, wearing a heavy hooded dark purple velvet cloak."],
+            ["prompts_list1_Interaction between humans and the environment. Close-up shot, static camera. A male around 40 years old, with dense grey-black stubble on his chin, wearing a distressed dark brown-0.mp4", "Interaction between humans and the environment. Close-up shot, static camera. A male around 40 years old with dense grey-black stubble."],
+            ["prompts_list2_Interaction between humans and the environment. Knee shot, Steadicam follow, moving forward at a constant speed from the character's rear right. A young woman with long, flaxen wav-5.mp4", "Interaction between humans and the environment. Knee shot with Steadicam follow. A young woman with long flaxen hair moves through the scene."],
+            ["prompts_list_310_A cinematic 5-second shot on an old train station platform at dusk, tracks stretching into the distance and platform lamps beginning to glow. A young woman with long straight hair -0.mp4", "A cinematic 5-second shot on an old train station platform at dusk, with tracks stretching into the distance and platform lamps beginning to glow."],
+            ["prompts_list_316_A cinematic 5-second shot beside a wooden window ledge in an old apartment at dusk, city rooftops softly visible outside. A young man sits near the window. He has slightly long mes-0.mp4", "A cinematic 5-second shot beside a wooden window ledge in an old apartment at dusk, with city rooftops softly visible outside."],
+            ["prompts_list_319_A cinematic 5-second shot at the edge of a desert before sunset, fine sand blowing across the ground and the low horizon stretching wide. A young traveler stands beside an off-road-0.mp4", "A cinematic 5-second shot at the edge of a desert before sunset, with fine sand blowing across the ground."],
+            ["prompts_list_35_A cinematic 5-second shot on a wooden front porch in the afternoon, potted green plants surrounding the floorboards. A golden retriever lies on the porch while a young woman crouch-0.mp4", "A cinematic 5-second shot on a wooden front porch in the afternoon, with a golden retriever and a young woman."],
+            ["prompts_list_37_A cinematic 5-second shot in a city park under tree shade, dappled sunlight scattered across the ground. A small portable chessboard sits on a wooden bench between two middle-aged -0.mp4", "A cinematic 5-second shot in a city park under tree shade, with a portable chessboard on a wooden bench."],
+            ["prompts_list_MammothModa1_A medium shot of a chameleon carefully crawling along a tree branch, its feet gripping tightly to the bark. The camera captures the slow, deliberate movements, the slight shifting -9.mp4", "A medium shot of a chameleon carefully crawling along a tree branch."],
+            ["prompts_list_MammothModa_23_A low-angle shot of a red fox walking across a snow-covered wooden bridge in a quiet mountain village. Its ears point forward, its tail sways slowly, and its paws leave small print-0.mp4", "A low-angle shot of a red fox walking across a snow-covered wooden bridge in a quiet mountain village."],
+            ["prompts_list_MammothModa_24_A dynamic side-tracking shot of a teenage skateboarder gliding through an empty underground parking garage. He wears a loose orange hoodie, black cargo pants, and white sneakers. H-0.mp4", "A dynamic side-tracking shot of a teenage skateboarder gliding through an empty underground parking garage."],
+            ["prompts_list_MammothModa_25_A static wide shot of two children building a sandcastle on a beach during late afternoon. One child wears a yellow sun hat and digs with a blue shovel, while the other carefully p-0.mp4", "A static wide shot of two children building a sandcastle on a beach during late afternoon."]
+        ];
+        const gallery3Grid = document.getElementById("gallery3-grid");
+        gallery3Grid.innerHTML = gallery3Items.map(([file, caption]) => `<div class="video-card"><video controls autoplay loop muted playsinline><source src="${encodeURI(`third_comparison/${file}`)}" type="video/mp4">Your browser does not support the video tag.</video><div class="caption"><span class="prompt-text">${caption}</span></div></div>`).join("");
+    </script>
+</body>
+</html>
